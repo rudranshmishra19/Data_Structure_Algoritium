@@ -1,0 +1,11 @@
+import ctypes
+
+def set_brightness(brightness):
+    brightness = min(100, max(0, brightness))  # Ensure brightness is within [0, 100]
+    ctypes.windll.user32.SetDeviceGammaRamp(0, ctypes.c_void_p(brightness * 655), 
+                                            ctypes.c_void_p(brightness * 655), 
+                                            ctypes.c_void_p(brightness * 655))
+
+if __name__ == "__main__":
+    brightness = 50  # Set brightness to 50%
+    set_brightness(brightness)
